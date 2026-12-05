@@ -30,7 +30,7 @@
     "@feathersjs/authentication-client": "^5.0.51",
     "@feathersjs/feathers": "^5.0.49",
     "@feathersjs/rest-client": "^5.0.51",
-    "@mui/lab": "^9.0.0-beta.10",
+    "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.6.0",
     "axios": "^1.21.1",
     "ra-data-feathers": "^3.0.1",
