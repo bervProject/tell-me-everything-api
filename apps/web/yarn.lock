@@ -8932,10 +8932,10 @@ queue-microtask@^1.2.2:
   resolved "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz#4929228bbc724dfac43e0efb058caf7b6cfb6243"
   integrity sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==
 
-ra-core@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/ra-core/-/ra-core-5.15.7.tgz#c8a0b75e3c7c4b8eb0553647c3ed16f1fabaf071"
-  integrity sha512-27Fv/60kEtpu4JlVnb9h9wSPmawabBDNgrkIEigoVU7PXxOgTrVN/d5gY46gPBQx59il2qdAm//jpq5rLpImFg==
+ra-core@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/ra-core/-/ra-core-5.15.8.tgz#f9232578ee87d9628a49a5c02537f883fc0b1e67"
+  integrity sha512-cRTycnC3bC0cZt6WghA4tNzMDnKC6TYHRX4TdwRjpfknn6UsgRmM2kWuwuwhbUKIwyYte2G9Kqy/URIT3iBCZQ==
   dependencies:
     "@marmelab/query-string" "^7.1.4"
     date-fns "^3.6.0"
@@ -8955,13 +8955,13 @@ ra-data-feathers@^3.0.1:
     jwt-decode "^2.2.0"
     object-diff "^0.0.4"
 
-ra-i18n-polyglot@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/ra-i18n-polyglot/-/ra-i18n-polyglot-5.15.7.tgz#57cd9cdcabf6575cbe544b681885f0a45e4ca916"
-  integrity sha512-lNznFPTqtdB9rEd0mLJsIhz3NA6tRkzBAGuz/SkHLO8rViQ5iLx9EHCHasensfgiVnOC+jq8ReXyo5TdN1tvAg==
+ra-i18n-polyglot@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/ra-i18n-polyglot/-/ra-i18n-polyglot-5.15.8.tgz#091138e06589693215aa101e520b983866853a66"
+  integrity sha512-1HbMg1tQuqmO9GSocS/hJQEjhtjs6XUWO4Mo2kPhune2Rqhd9dcMP39NgNUJpQykTGGorDqkgUV99jzX4i4kaw==
   dependencies:
     node-polyglot "^2.2.2"
-    ra-core "^5.15.7"
+    ra-core "^5.15.8"
 
 ra-input-rich-text@^5.15.8:
   version "5.15.8"
@@ -8979,17 +8979,17 @@ ra-input-rich-text@^5.15.8:
     "@tiptap/starter-kit" "^3.20.4"
     clsx "^2.1.1"
 
-ra-language-english@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/ra-language-english/-/ra-language-english-5.15.7.tgz#ca3eddbb782f2f6fb60697eb227da362eb83cf7f"
-  integrity sha512-VDSrT53SaQEvUUA1Rfq+RfqCNCGxGd2K+/2BsBJFuZ61BlYM5S57aOB/AL10QPUmJqrkiRbAEoQDQ/BuSDE1BA==
+ra-language-english@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/ra-language-english/-/ra-language-english-5.15.8.tgz#07d0f7d95d68efd22890d3967dde9faa5fc4d164"
+  integrity sha512-9ZBUhRLSxotuKK9o81NCo/eXKgnxw41FCWgGy2gJWM8C0RJuRDmleh/8/X4xSR8i3MssIIyNPWx2ykmG0cXhOw==
   dependencies:
-    ra-core "^5.15.7"
+    ra-core "^5.15.8"
 
-ra-ui-materialui@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/ra-ui-materialui/-/ra-ui-materialui-5.15.7.tgz#7e00b987932e76b12afd066cf112937dd6e879c3"
-  integrity sha512-V5rzO16EWdvcrj4/EMIaUQlPwWkUiu9U8JxZCnjP9UtBUgEJU2eyLhsJ5xZc2yevYcLWTiBbJ1pKDaPRAeWpLQ==
+ra-ui-materialui@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/ra-ui-materialui/-/ra-ui-materialui-5.15.8.tgz#5321f692931106161ee32f37d535e822be82473a"
+  integrity sha512-hObOz36YpDAUnKX+dmVLiSdXEKLDZ1sTUl44O2JQqw9Q33VDAj1hc83eduKaiAWnVFBS55F5E3WLs+2G8265kg==
   dependencies:
     "@marmelab/query-string" "^7.1.4"
     autosuggest-highlight "^3.1.1"
@@ -9039,20 +9039,20 @@ raw-body@~2.5.3:
     iconv-lite "~0.4.24"
     unpipe "~1.0.0"
 
-react-admin@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/react-admin/-/react-admin-5.15.7.tgz#0f245f95f8449c0418158251303272033372b151"
-  integrity sha512-hj4V6hPY/yw01X+qzcexekrxTB6+SNFS+6lwSS3QRfV53OnPllYWvP4PF7vDATN9i+E77x99BgJaDkA2DZFcmQ==
+react-admin@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/react-admin/-/react-admin-5.15.8.tgz#33ae605cde7158d2d72e71a03802f9099c00bbf9"
+  integrity sha512-Ux0hCN6IdyvObin14no6I5/PbgQ/Qr/bRr6XvMLTXgtt+X6vv4CNqsuFqUN5ZHBM78UO2Pz461U0YkuIaXDnmg==
   dependencies:
     "@emotion/react" "^11.14.0"
     "@emotion/styled" "^11.14.0"
     "@mui/icons-material" "^5.16.12 || ^6.0.0 || ^7.0.0 || ^9.0.0"
     "@mui/material" "^5.16.12 || ^6.0.0 || ^7.0.0 || ^9.0.0"
     "@tanstack/react-query" "^5.83.0"
-    ra-core "^5.15.7"
-    ra-i18n-polyglot "^5.15.7"
-    ra-language-english "^5.15.7"
-    ra-ui-materialui "^5.15.7"
+    ra-core "^5.15.8"
+    ra-i18n-polyglot "^5.15.8"
+    ra-language-english "^5.15.8"
+    ra-ui-materialui "^5.15.8"
     react-hook-form "^7.72.0"
     react-router "^6.28.1 || ^7.1.1"
     react-router-dom "^6.28.1 || ^7.1.1"
