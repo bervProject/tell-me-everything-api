@@ -34,7 +34,7 @@
     "@mui/material": "^9.6.0",
     "axios": "^1.21.1",
     "ra-data-feathers": "^3.0.1",
-    "ra-input-rich-text": "^5.15.7",
+    "ra-input-rich-text": "^5.15.8",
     "react": "^19.3.1",
     "react-admin": "^5.15.7",
     "react-dom": "^19.3.1",

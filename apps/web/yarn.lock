@@ -8961,10 +8961,10 @@ ra-i18n-polyglot@^5.15.7:
     node-polyglot "^2.2.2"
     ra-core "^5.15.7"
 
-ra-input-rich-text@^5.15.7:
-  version "5.15.7"
-  resolved "https://registry.yarnpkg.com/ra-input-rich-text/-/ra-input-rich-text-5.15.7.tgz#7bba9272c2c57ba2ff92eac744b4188734b2d524"
-  integrity sha512-2iyztAnQ1LUTnoEmwq2WI+qEZWFjIcH9BLDzosUiVqdc9mr/oHLbkz/ys8raWc593y9njyZCcNlbIe8sbgN9fg==
+ra-input-rich-text@^5.15.8:
+  version "5.15.8"
+  resolved "https://registry.yarnpkg.com/ra-input-rich-text/-/ra-input-rich-text-5.15.8.tgz#f0a0a4ef5ea8141c6d675adbf3029eddadf1ab79"
+  integrity sha512-Iju7HORZQAFaJgNo9Zr10n0gCrVFjkEgbxPbAyAljcGecLtzckJMjpPqNJAp81rXfFldLSOGRHowVuVxoDYAyg==
   dependencies:
     "@tiptap/core" "^3.20.4"
     "@tiptap/extension-color" "^3.20.4"
