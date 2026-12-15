@@ -1,0 +1,6 @@
+# Keep LF line endings in the working tree on every OS so Prettier (endOfLine: "lf")
+# passes on Windows checkouts with core.autocrlf=true.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf

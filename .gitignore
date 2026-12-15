@@ -112,6 +112,7 @@ $RECYCLE.BIN/
 
 # Others
 /lib/
+/apps/api/lib/
 data/
 
 .pnp.*
@@ -121,3 +122,47 @@ data/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# --- apps/web (React) ---
+/apps/web/.pnp
+/apps/web/build
+/apps/web/coverage
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# --- apps/mobile (Flutter/Dart) ---
+*.class
+*.pyc
+*.swp
+.atom/
+.buildlog/
+.history
+.svn/
+*.iml
+*.ipr
+*.iws
+.idea/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/apps/mobile/build/
+app.*.symbols
+app.*.map.json
+
+# --- apps/infra (AWS CDK) ---
+cdk.out/
+.cdk.staging/
+
+# --- Build output ---
+build/
