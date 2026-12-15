@@ -6,7 +6,9 @@ COPY package.json yarn.lock .yarnrc .yarnrc.yml ./
 COPY .yarn ./.yarn
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
-RUN apk add --no-cache git && yarn --frozen-lockfile
+RUN npm install -g corepack@latest && \
+    corepack enable && \
+    corepack prepare yarn@stable --activate && apk add --no-cache git && yarn --frozen-lockfile
 COPY apps/api apps/api
 RUN yarn workspace tell-me-everything-api compile
 
@@ -16,7 +18,9 @@ COPY package.json yarn.lock .yarnrc .yarnrc.yml ./
 COPY .yarn ./.yarn
 COPY apps/api/package.json apps/api/package.json
 COPY apps/web/package.json apps/web/package.json
-RUN apk add --no-cache git && yarn --frozen-lockfile --production && yarn cache clean
+RUN npm install -g corepack@latest && \
+    corepack enable && \
+    corepack prepare yarn@stable --activate && apk add --no-cache git && yarn --frozen-lockfile --production && yarn cache clean
 
 FROM node:26-alpine AS runner
 # app-root.ts resolves config/ and public/ relative to /app
