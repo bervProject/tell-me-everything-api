@@ -1,0 +1,14 @@
+{
+  "name": "tell-me-everything",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "build": "yarn workspaces run build",
+    "lint": "yarn workspaces run lint",
+    "test": "yarn workspaces run test"
+  }
+}

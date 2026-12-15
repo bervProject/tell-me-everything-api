@@ -45,7 +45,8 @@
     "start:linux": "NODE_ENV=production node lib/",
     "lint": "eslint . --ext .ts,.json,.md",
     "fix-lint": "eslint . --ext .ts,.json,.md --quiet --fix",
-    "compile": "shx rm -rf lib/ && tsc"
+    "compile": "shx rm -rf lib/ && tsc",
+    "build": "yarn run compile"
   },
   "types": "lib/",
   "dependencies": {
