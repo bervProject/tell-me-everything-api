@@ -1,18 +1,30 @@
-name: Node & Docker
+name: API
 on:
   push:
-    # Publish `master` as Docker `latest` image.
+    # Publish `main` as Docker `latest` image.
     branches:
       - main
       - production
     # Publish `v1.2.3` tags as releases.
     tags:
       - v*
+    paths:
+      - 'apps/api/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.dockerignore'
+      - '.github/workflows/api.yml'
   # Run tests for any PRs.
   pull_request:
     branches:
       - main
       - production
+    paths:
+      - 'apps/api/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.dockerignore'
+      - '.github/workflows/api.yml'
 env:
   IMAGE_NAME: tell-me-everything-api
 jobs:
@@ -50,34 +62,15 @@ jobs:
     - name: Install
       run: yarn --frozen-lockfile
     - name: Lint
-      run: yarn lint
+      run: yarn workspace tell-me-everything-api lint
     - name: Test
-      run: yarn test
+      run: yarn workspace tell-me-everything-api test
     - name: Build
-      run: yarn compile
+      run: yarn workspace tell-me-everything-api compile
     - name: Codecov
       uses: codecov/codecov-action@v7
-  test-infra:
-    runs-on: ubuntu-24.04
-    if: github.event_name == 'pull_request'
-    steps:
-      - uses: actions/checkout@v7
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-      - name: Install Dependencies
-        working-directory: ./infra
-        run: npm i
-      - name: Build
-        working-directory: ./infra
-        run: npm run build
-      - name: Synthesize ECS Stack
-        working-directory: ./infra
-        run: npm run cdk synth TmeEcsStack
-      - name: Synthesize Repo Stack
-        working-directory: ./infra
-        run: npm run cdk synth TmeRepoStack
+      with:
+        working-directory: apps/api
   docker-test:
     runs-on: ubuntu-24.04
     needs: build
@@ -85,8 +78,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Run tests
-        run: docker build .
-  # Push image to GitHub Packages.
+        run: docker build -f apps/api/Dockerfile .
+  # Push image to Docker Hub and GitHub Container Registry.
   # See also https://docs.docker.com/docker-hub/builds/
   docker-push:
     # Ensure test job passes before pushing image.
@@ -117,6 +110,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: apps/api/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

@@ -1,0 +1,45 @@
+name: Web
+on:
+  push:
+    paths:
+      - 'apps/web/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.github/workflows/web.yml'
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.github/workflows/web.yml'
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node-version: [24.x, 26.x]
+    env:
+      CI: true
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ matrix.node-version }}
+    - name: Get yarn cache directory path
+      id: yarn-cache-dir-path
+      run: echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT
+    - uses: actions/cache@v6
+      id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+      with:
+        path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
+        key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-yarn-
+    - name: Install
+      run: yarn --frozen-lockfile
+    - name: Lint, Test and Build
+      run: |
+        yarn workspace tell-secret-message-for-someone lint
+        yarn workspace tell-secret-message-for-someone test
+        yarn workspace tell-secret-message-for-someone build

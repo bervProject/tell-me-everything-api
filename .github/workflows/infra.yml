@@ -1,0 +1,32 @@
+name: Infra
+on:
+  push:
+    paths:
+      - 'apps/infra/**'
+      - '.github/workflows/infra.yml'
+  pull_request:
+    paths:
+      - 'apps/infra/**'
+      - '.github/workflows/infra.yml'
+defaults:
+  run:
+    working-directory: apps/infra
+jobs:
+  test-infra:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - name: Install Dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm test
+      - name: Synthesize ECS Stack
+        run: npm run cdk synth TmeEcsStack
+      - name: Synthesize Repo Stack
+        run: npm run cdk synth TmeRepoStack
