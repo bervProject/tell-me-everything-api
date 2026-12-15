@@ -1,36 +1,56 @@
-# tell-me-everything-api
+# tell-me-everything
 
 > Just Tell to Me. I will keep your secret.
 
-## Build Status
+Monorepo for the Tell Me Everything project. It replaces the former `tell-secret-for-someone` (web) and `tell-secret-for-someone-flutter` (mobile) repositories. See [docs/MIGRATION.md](docs/MIGRATION.md) for migration, rollback and known notes.
 
-|                                          Action Github                                          |                                                                            Codecov                                                                             |
-| :---------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| ![Node CI](https://github.com/bervProject/tell-me-everything-api/workflows/Node&Docker/badge.svg) | [![codecov](https://codecov.io/gh/bervProject/tell-me-everything-api/branch/master/graph/badge.svg)](https://codecov.io/gh/bervProject/tell-me-everything-api) |
+## Projects
 
-## Last Version
+| Folder        | What it is                                  | Stack                          |
+| :------------ | :------------------------------------------ | :----------------------------- |
+| `apps/api`    | Backend API (LINE bot, messages, email)     | Feathers, TypeScript, Docker   |
+| `apps/web`    | Web client                                  | React (react-scripts)          |
+| `apps/mobile` | Mobile client                               | Flutter / Dart                 |
+| `apps/infra`  | AWS infrastructure                          | AWS CDK, TypeScript            |
 
-`0.0.2`
+Each project has its own CI workflow in `.github/workflows` (`api.yml`, `web.yml`, `mobile.yml`, `infra.yml`) filtered by path. `deploy.yml` and `codeql-analysis.yml` are shared.
 
-## About
+## Prerequisites
 
-This project uses [Feathers](http://feathersjs.com).
+- Node.js 24 or 26 (root `package.json` `engines`: `^24.0.0 || ^26.0.0`). `apps/web` declares no range and was tested on Node.js 24.
+- Yarn 1.22.22 (pinned in `.yarn/releases`) for the root workspace (`apps/api`, `apps/web`).
+- npm for `apps/infra`. It is not a Yarn workspace and keeps its own `package-lock.json`.
+- Flutter SDK with Dart `>=3.0.0 <4.0.0` for `apps/mobile`.
+- Docker for building the API image.
 
-## Node.js version
+## Commands
 
-The root Yarn workspace (`apps/api` and `apps/web`) requires Node.js 24 or 26
-(`"engines": { "node": "^24.0.0 || ^26.0.0" }` in the root `package.json`).
-`apps/api` declares this range; `apps/web` declares none and was tested on Node.js 24.
-Use Yarn 1.22.22 (pinned in `.yarn/releases`).
+### Root workspace (`apps/api` and `apps/web`)
 
 ```sh
 yarn install
 yarn build
 yarn lint
 CI=true yarn test   # CI=true stops the web tests (react-scripts) from starting watch mode
+yarn check:repo     # monorepo layout checks (scripts/check-monorepo.mjs)
 ```
 
-## Major Env
+### apps/api
+
+```sh
+yarn workspace tell-me-everything-api dev      # ts-node-dev
+yarn workspace tell-me-everything-api build    # compile to apps/api/lib
+yarn workspace tell-me-everything-api test
+yarn workspace tell-me-everything-api lint
+```
+
+Docker image (build context is the repository root):
+
+```sh
+docker build -f apps/api/Dockerfile -t tell-me-everything-api .
+```
+
+Environment variables:
 
 ```env
 LINE_CHANNEL_ACCESS_TOKEN=
@@ -41,30 +61,33 @@ AWS_SECRET_ACCESS_KEY=
 ENCRYPT_SALT=
 ```
 
-## LICENSE
+### apps/web
 
-MIT
-
-```markdown
-MIT License
-
-Copyright (c) 2019 Bervianto Leo Pratama's Personal Projects
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```sh
+yarn workspace tell-secret-message-for-someone start
+yarn workspace tell-secret-message-for-someone build
+CI=true yarn workspace tell-secret-message-for-someone test
 ```
+
+### apps/mobile
+
+```sh
+cd apps/mobile
+flutter pub get
+flutter analyze
+flutter test
+```
+
+### apps/infra
+
+```sh
+cd apps/infra
+npm ci
+npm run build
+npm test
+npx cdk synth
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
