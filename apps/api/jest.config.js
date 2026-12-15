@@ -4,14 +4,16 @@ module.exports = {
   collectCoverage: true,
   globals: {
     "ts-jest": {
-      tsconfig: "tsconfig.test.json",
+      tsconfig: "<rootDir>/tsconfig.test.json",
     },
   },
   transform: {
     "^.+\\.ts?$": "ts-jest",
-    "^.+\\.(js|jsx)$": "babel-jest",
+    "^.+\\.(js|jsx|mjs)$": "babel-jest",
   },
-  transformIgnorePatterns: ["<rootDir>/node_modules/whatwg-url/*"],
+  // Dependencies are hoisted to the monorepo root node_modules, so match any
+  // node_modules folder. uuid and config ship ESM and must still be transformed.
+  transformIgnorePatterns: ["/node_modules/(?!(uuid|config)/)"],
   collectCoverageFrom: ["**/src/**/*.{ts,tsx}"],
   coverageDirectory: "./coverage/",
 };

@@ -1,3 +1,5 @@
+// Must stay first: sets NODE_CONFIG_DIR before @feathersjs/configuration loads.
+import { appRoot } from "./app-root";
 import path from "path";
 import favicon from "serve-favicon";
 import compress from "compression";
@@ -38,10 +40,12 @@ app.use(cors());
 app.use(compress());
 app.use(json());
 app.use(urlencoded({ extended: true }));
+// Resolve the public folder relative to the app folder, not process.cwd()
+const publicDir = path.resolve(appRoot, app.get("public"));
 // @ts-expect-error different type
-app.use(favicon(path.join(app.get("public"), "favicon.ico")));
+app.use(favicon(path.join(publicDir, "favicon.ico")));
 // Host the public folder
-app.use("/", staticFiles(app.get("public")));
+app.use("/", staticFiles(publicDir));
 
 // Set up Plugins and providers
 app.configure(rest());
