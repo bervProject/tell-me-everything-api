@@ -159,3 +159,10 @@ yarn-error.log*
 /apps/mobile/build/
 app.*.symbols
 app.*.map.json
+
+# --- apps/infra (AWS CDK) ---
+cdk.out/
+.cdk.staging/
+
+# --- Build output ---
+build/
