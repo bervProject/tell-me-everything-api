@@ -9,6 +9,7 @@
   "scripts": {
     "build": "yarn workspaces run build",
     "lint": "yarn workspaces run lint",
-    "test": "yarn workspaces run test"
+    "test": "yarn workspaces run test",
+    "check:repo": "node scripts/check-monorepo.mjs"
   }
 }
