@@ -4,6 +4,11 @@ name: Deploy
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'apps/api/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.github/workflows/deploy.yml'
 jobs:
   deploy-image:
     # Ensure test job passes before pushing image.
@@ -41,6 +46,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: apps/api/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -68,7 +74,7 @@ jobs:
           npm install -g aws-cdk
           cdk doctor
       - name: Deploy ECS Stack
-        working-directory: 'infra'
+        working-directory: 'apps/infra'
         run: |
           npm install
           cdk deploy TmeEcsStack --parameters "imageTag=sha-${{ github.sha }}" --require-approval never
