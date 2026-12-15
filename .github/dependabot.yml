@@ -1,6 +1,7 @@
 version: 2
 
 updates:
+# Root Yarn workspaces (apps/api, apps/web) share the root yarn.lock.
 - package-ecosystem: npm
   directory: "/"
   schedule:
@@ -15,35 +16,30 @@ updates:
         - "@feathersjs*"
     development-dependencies:
       dependency-type: "development"
-  
+
 - package-ecosystem: npm
-  directory: "/infra"
+  directory: "/apps/infra"
   schedule:
     interval: weekly
     time: "08:00"
     timezone: Asia/Jakarta
   open-pull-requests-limit: 100
   groups:
-      production-dependencies:
-        dependency-type: "production"
-      development-dependencies:
-        dependency-type: "development"
-    
- 
-- package-ecosystem: github-actions
-  directory: "/"
+    production-dependencies:
+      dependency-type: "production"
+    development-dependencies:
+      dependency-type: "development"
+
+- package-ecosystem: pub
+  directory: "/apps/mobile"
   schedule:
     interval: weekly
     day: saturday
     time: "08:00"
     timezone: Asia/Jakarta
   open-pull-requests-limit: 100
-  reviewers:
-  - berviantoleo
-  assignees:
-  - berviantoleo
 
-- package-ecosystem: docker
+- package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: weekly
