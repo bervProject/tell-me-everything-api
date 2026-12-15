@@ -6,6 +6,9 @@
     "apps/web"
   ],
   "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
   "scripts": {
     "build": "yarn workspaces run build",
     "lint": "yarn workspaces run lint",

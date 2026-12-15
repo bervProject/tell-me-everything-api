@@ -20,5 +20,12 @@ module.exports = {
   rules: {
     // Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
     // e.g. "@typescript-eslint/explicit-function-return-type": "off",
+    // In the root yarn workspace, @typescript-eslint is shared with apps/api, so its
+    // wrapped core rule comes from ESLint 10, which expects ESLint to apply default
+    // options. ESLint 8 (react-scripts) does not, so pass the defaults explicitly.
+    '@typescript-eslint/no-unused-expressions': [
+      'error',
+      { allowShortCircuit: false, allowTernary: false, allowTaggedTemplates: false },
+    ],
   },
 };

@@ -16,6 +16,20 @@
 
 This project uses [Feathers](http://feathersjs.com).
 
+## Node.js version
+
+The root Yarn workspace (`apps/api` and `apps/web`) requires Node.js 24 or 26
+(`"engines": { "node": "^24.0.0 || ^26.0.0" }` in the root `package.json`).
+`apps/api` declares this range; `apps/web` declares none and was tested on Node.js 24.
+Use Yarn 1.22.22 (pinned in `.yarn/releases`).
+
+```sh
+yarn install
+yarn build
+yarn lint
+CI=true yarn test   # CI=true stops the web tests (react-scripts) from starting watch mode
+```
+
 ## Major Env
 
 ```env
