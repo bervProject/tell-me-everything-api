@@ -34,7 +34,11 @@ describe("Property 7: Unread count matches the reference model", () => {
   const messageArb = fc.record({
     to: fc.option(emailArb, { nil: null }),
     openedAt: fc.option(
-      fc.date({ min: new Date("2020-01-01"), max: new Date("2030-01-01") }),
+      fc.date({
+        min: new Date("2020-01-01"),
+        max: new Date("2030-01-01"),
+        noInvalidDate: true,
+      }),
       { nil: null },
     ),
   });

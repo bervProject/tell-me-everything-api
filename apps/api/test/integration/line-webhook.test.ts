@@ -35,9 +35,12 @@ describe("LINE webhook signature", () => {
     secret = ctx.app.get("lineSecret");
     // The `line-bot` service `create` is the webhook handler. Stub it so the
     // test only observes whether the request reached it.
-    handler = jest
-      .spyOn(ctx.app.service("line-bot") as any, "create")
-      .mockResolvedValue([]);
+    // Feathers' REST handler calls `create.createContext`, which a plain mock
+    // lacks, so carry it over from the hooked original.
+    const service = ctx.app.service("line-bot") as any;
+    const { createContext } = service.create;
+    handler = jest.spyOn(service, "create").mockResolvedValue([]);
+    (service.create as any).createContext = createContext;
   });
 
   afterAll(async () => {
