@@ -2537,7 +2537,7 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@feathersjs/adapter-commons@^5.0.11", "@feathersjs/adapter-commons@^5.0.56":
+"@feathersjs/adapter-commons@^5.0.34", "@feathersjs/adapter-commons@^5.0.56":
   version "5.0.56"
   resolved "https://registry.yarnpkg.com/@feathersjs/adapter-commons/-/adapter-commons-5.0.56.tgz#39cc1064a9a6aa8816e54cce9b42dbb759dece69"
   integrity sha512-G/1TYDNwz/r8a4VLZ8SsuAQLHAYmfBr+r8ammYn/VMI1hQlR9O7Ibe2wVL6U7GMalHLC473UPMPjG5Eioe/XwA==
@@ -2603,7 +2603,7 @@
     long-timeout "^0.1.1"
     uuid "^11.1.0"
 
-"@feathersjs/commons@^5.0.11", "@feathersjs/commons@^5.0.56":
+"@feathersjs/commons@^5.0.34", "@feathersjs/commons@^5.0.56":
   version "5.0.56"
   resolved "https://registry.yarnpkg.com/@feathersjs/commons/-/commons-5.0.56.tgz#946f185b6ac63b0c0d4cda4c9a096036e2b161ad"
   integrity sha512-23eg1rglv+KqcAHBgaLA4fOZcNfKj9kmrWUTDD2KWcjQZ22eFVzOpsjr0/5ThKMujjCwKDEj5na1kfmIaOSBOg==
@@ -2631,7 +2631,7 @@
   dependencies:
     debug "^4.4.3"
 
-"@feathersjs/errors@^5.0.11", "@feathersjs/errors@^5.0.29", "@feathersjs/errors@^5.0.44", "@feathersjs/errors@^5.0.50", "@feathersjs/errors@^5.0.56":
+"@feathersjs/errors@^5.0.29", "@feathersjs/errors@^5.0.34", "@feathersjs/errors@^5.0.44", "@feathersjs/errors@^5.0.50", "@feathersjs/errors@^5.0.56":
   version "5.0.56"
   resolved "https://registry.yarnpkg.com/@feathersjs/errors/-/errors-5.0.56.tgz#720621d5aba38e512732c1103e7d83eb77eb6831"
   integrity sha512-RNZxk3TESBTw9Ow3BlgGCVyXZu7+ZXlzTE0rsZIrSqWNDepAXePaaF4i9ZJm/7LPQzMYTrGH0V/8XH+LzvRO5g==
@@ -8388,14 +8388,14 @@ feathers-permissions@^2.1.4:
     debug "^4.2.0"
     lodash "^4.17.20"
 
-feathers-sequelize@^7.0.3:
-  version "7.0.3"
-  resolved "https://registry.yarnpkg.com/feathers-sequelize/-/feathers-sequelize-7.0.3.tgz#025a99843da3cf4a14b8676f3c3d258d840968a3"
-  integrity sha512-ePI6XxqSu5yldKKHDPb1cc+JG5a1eZg40seDiZsRFjDfIxcR9mzwEgIqDnqHhO844tJdxfyHjNN1NtiPaUYAgw==
+feathers-sequelize@^8.0.0:
+  version "8.0.0"
+  resolved "https://registry.yarnpkg.com/feathers-sequelize/-/feathers-sequelize-8.0.0.tgz#d867b35ca7c7ae59b35944efabc5a55db8065e59"
+  integrity sha512-H0TWnR2eww1rV2IOugEFmhvhnDLG5CedkYdQckoMtPJYjRwOS9u4ADB2SFR+73KzltoOMq0fGPcocvSDjw6EKw==
   dependencies:
-    "@feathersjs/adapter-commons" "^5.0.11"
-    "@feathersjs/commons" "^5.0.11"
-    "@feathersjs/errors" "^5.0.11"
+    "@feathersjs/adapter-commons" "^5.0.34"
+    "@feathersjs/commons" "^5.0.34"
+    "@feathersjs/errors" "^5.0.34"
 
 fecha@^4.2.0:
   version "4.2.3"
