@@ -1,4 +1,33 @@
-# ECS Stack Deployment Guide
+﻿# ECS Stack Deployment Guide
+
+## Architecture Overview
+
+The API runs on Amazon ECS (Fargate) behind an Application Load Balancer. It replaced AWS App Runner to cut cost with Fargate Spot (up to 70% cheaper than on-demand Fargate).
+
+- ECR repository `tme` (managed by `TmeRepoStack`) holds the image. Container port is 3030.
+- ECS cluster `tme-cluster`, service `tme-service`, Container Insights enabled.
+- Capacity: Fargate Spot weight 4 and regular Fargate weight 1 (about 80/20), with a base of 1 task on regular Fargate so one task survives Spot interruptions.
+- Auto-scaling 1 to 10 tasks on CPU (70%), memory (80%) and requests per target (1000).
+- Secrets come from AWS Secrets Manager (`dev/AppRunner/tme`, 23 values) and are injected into the task. The task execution role reads them. The task role covers runtime permissions such as SES.
+- Alarms: high CPU (85%), high memory (90%) and unhealthy targets.
+- Defaults: 256 CPU units, 512 MiB, new VPC (so `cdk synth` needs no AWS credentials).
+- Estimated cost is about $23-31/month. See `COST_ANALYSIS.md` for the comparison with the previous App Runner setup.
+
+Fargate Spot tasks can be interrupted with a 2-minute notice. The regular Fargate base task and auto-scaling replace interrupted tasks.
+
+## Migration History
+
+Production runs on ECS Express. The API moved from AWS App Runner to ECS, and the App Runner stack, its dependency and its commented-out code have been removed from this repository. The Secrets Manager secret keeps its original name (dev/AppRunner/tme) and is still in use.
+
+Useful troubleshooting commands:
+
+```bash
+aws ecs describe-services --cluster tme-cluster --services tme-service \
+  --query 'services[0].events[0:10]'
+aws ecs describe-tasks --cluster tme-cluster --tasks <task-arn> \
+  --query 'tasks[0].containers[0].reason'
+aws elbv2 describe-target-health --target-group-arn <target-group-arn>
+```
 
 ## Prerequisites
 
@@ -113,6 +142,28 @@ npm run cdk deploy --all \
   --profile your-profile-name
 ```
 
+## Automated Deployment (CI)
+
+A push to `main` runs `.github/workflows/deploy.yml`:
+
+1. Build the Docker image and push it to ECR tagged `sha-<commit>`.
+2. `deploy-ecs` runs `cdk deploy TmeEcsStack --parameters imageTag=sha-<commit> --outputs-file cdk-outputs.json` using OIDC role assumption (no long-lived credentials).
+3. ECS performs a rolling deployment with the circuit breaker enabled.
+4. The "Verify service health" step reads `ServiceUrl` from the stack outputs and calls `/health` with retries. The job fails if the check never succeeds.
+
+Pull requests that change `apps/infra` (`.github/workflows/infra.yml`) run the infrastructure tests and `cdk synth TmeEcsStack`.
+
+## Post-Deploy Verification
+
+1. `GET <ServiceUrl>/health` must return 200 with `{"status":"ok"}`. This is also the ALB target group health check path.
+   ```bash
+   curl --fail --retry 10 --retry-delay 15 --retry-all-errors "http://<ServiceUrl>/health"
+   ```
+2. The ECS service shows running count equal to desired count, and the target group shows healthy targets.
+3. CloudWatch logs in `/aws/ecs/tme` show no startup errors.
+4. Functional checks: authentication, message creation and opening, LINE webhook, MongoDB and PostgreSQL connectivity, and email sending.
+5. Watch CPU, memory, error rate, response time, auto-scaling and Fargate Spot interruptions for 24-48 hours.
+
 ## Post-Deployment
 
 ### Get Load Balancer URL
@@ -199,33 +250,23 @@ npm run cdk deploy TmeEcsStack \
 
 ### Rollback to Previous Version
 
+Every deployment from CI uses an immutable tag `imageTag=sha-<commit>`, so any earlier release can be redeployed by its commit SHA. ECS keeps the previous task definition revisions, and the service circuit breaker rolls back automatically when a deployment fails to become healthy.
+
 ```bash
-# Deploy with previous image tag
+# Redeploy a previous image (find the SHA in git log or the ECR tag list)
 npm run cdk deploy TmeEcsStack \
-  --parameters imageTag=previous-tag \
+  --parameters imageTag=sha-<previous-commit> \
   --profile your-profile-name
 ```
 
-### Rollback to App Runner
+After the rollback, run the [post-deploy verification](#post-deploy-verification). To roll back a single service revision without CDK, point the service at an earlier task definition revision:
 
-If you need to rollback to App Runner:
+```bash
+aws ecs update-service --cluster tme-cluster --service tme-service \
+  --task-definition <family>:<previous-revision> --profile your-profile-name
+```
 
-1. Uncomment App Runner stack in `infra/bin/infra.ts`:
-   ```typescript
-   new TmeStack(app, "TmeStack", {});
-   ```
-
-2. Deploy App Runner:
-   ```bash
-   npm run cdk deploy TmeStack --profile your-profile-name
-   ```
-
-3. Update DNS to point back to App Runner
-
-4. Delete ECS stack:
-   ```bash
-   npm run cdk destroy TmeEcsStack --profile your-profile-name
-   ```
+The next CDK deploy overwrites this manual change, so follow it with a CDK deploy of the matching `sha-<commit>`.
 
 ## Cleanup
 
@@ -327,7 +368,7 @@ aws ce get-cost-and-usage \
 For issues or questions:
 - Check CloudWatch Logs: `/aws/ecs/tme`
 - Review ECS service events in AWS Console
-- Consult migration documentation in `infra/` directory
+- See `IMPLEMENTATION_GUIDE.md` and `COST_ANALYSIS.md` in this directory
 - AWS ECS Documentation: https://docs.aws.amazon.com/ecs/
 
 ## Next Steps

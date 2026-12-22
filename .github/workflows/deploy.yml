@@ -77,4 +77,13 @@ jobs:
         working-directory: 'apps/infra'
         run: |
           npm install
-          cdk deploy TmeEcsStack --parameters "imageTag=sha-${{ github.sha }}" --require-approval never
+          cdk deploy TmeEcsStack --parameters "imageTag=sha-${{ github.sha }}" --require-approval never --outputs-file cdk-outputs.json
+      - name: Verify service health
+        working-directory: 'apps/infra'
+        run: |
+          URL=$(jq -r '.TmeEcsStack.ServiceUrl' cdk-outputs.json)
+          if [ -z "$URL" ] || [ "$URL" = "null" ]; then
+            echo "ServiceUrl output not found" >&2
+            exit 1
+          fi
+          curl --fail --retry 10 --retry-delay 15 --retry-all-errors "$URL/health"

@@ -65,6 +65,16 @@ jobs:
       run: yarn workspace tell-me-everything-api lint
     - name: Test
       run: yarn workspace tell-me-everything-api test
+    - name: Integration test
+      run: yarn workspace tell-me-everything-api test:integration
+      env:
+        TEST_POSTGRES_URL: postgres://postgres:testpsqlpassword@localhost:5432/tme
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v7
+      with:
+        name: api-coverage-node-${{ matrix.node-version }}
+        path: apps/api/coverage
+        if-no-files-found: warn
     - name: Build
       run: yarn workspace tell-me-everything-api compile
     - name: Codecov

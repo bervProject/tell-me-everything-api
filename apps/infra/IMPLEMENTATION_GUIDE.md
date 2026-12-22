@@ -1,4 +1,4 @@
-# ECS Express Mode Implementation Guide
+﻿# ECS Express Mode Implementation Guide
 
 This guide provides the complete code implementation for migrating to ECS Express Mode with Fargate Spot.
 
@@ -10,16 +10,15 @@ infra/
 ├── bin/
 │   └── infra.ts (updated)
 ├── lib/
-│   ├── infra-stack.ts (deprecated - App Runner)
-│   ├── tme-repo-stack.ts (keep as-is)
+│   ├── │   ├── tme-repo-stack.ts (keep as-is)
 │   └── tme-ecs-stack.ts (new - ECS implementation)
 ├── package.json (updated dependencies)
-└── MIGRATION_PLAN.md
+└── DEPLOYMENT_GUIDE.md
 ```
 
 ## Step 1: Update package.json Dependencies
 
-Remove the App Runner alpha dependency and ensure you have the latest CDK version:
+Make sure you have the latest CDK version and no App Runner dependency:
 
 ```json
 {
@@ -42,7 +41,6 @@ Remove the App Runner alpha dependency and ensure you have the latest CDK versio
 }
 ```
 
-**Action**: Remove `"@aws-cdk/aws-apprunner-alpha": "^2.248.0-alpha.0"` from dependencies.
 
 ## Step 2: Create New ECS Stack
 
@@ -424,7 +422,6 @@ Update your `infra/bin/infra.ts` to use the new ECS stack:
 #!/usr/bin/env node
 import "source-map-support/register";
 import * as cdk from "aws-cdk-lib";
-import { TmeStack } from "../lib/infra-stack";
 import { TmeRepoStack } from "../lib/tme-repo-stack";
 import { TmeEcsStack } from "../lib/tme-ecs-stack";
 
@@ -435,7 +432,6 @@ new TmeRepoStack(app, "TmeRepoStack", {
   // Optionally specify env for specific account/region
 });
 
-// Option 1: Deploy ECS stack alongside App Runner (for testing)
 new TmeEcsStack(app, "TmeEcsStack", {
   useDefaultVpc: true,
   minCapacity: 1,
@@ -445,8 +441,6 @@ new TmeEcsStack(app, "TmeEcsStack", {
   memoryLimitMiB: 512,
 });
 
-// Option 2: Keep App Runner for now (comment out when ready to migrate)
-// new TmeStack(app, "TmeStack", {});
 ```
 
 ## Step 4: Deployment Commands
@@ -542,28 +536,9 @@ aws logs tail /aws/ecs/tme --follow
 # - Error Rate
 ```
 
-## Step 7: Gradual Migration Strategy
+## Step 7: Migration Status
 
-### Phase 1: Parallel Run (Week 1)
-- Deploy ECS stack alongside App Runner
-- Test ECS endpoint thoroughly
-- Monitor for 3-7 days
-
-### Phase 2: Traffic Split (Week 2)
-- Use Route 53 weighted routing
-- Send 10% traffic to ECS
-- Monitor error rates and performance
-- Gradually increase to 50%, then 100%
-
-### Phase 3: Full Migration (Week 3)
-- Route all traffic to ECS
-- Keep App Runner running as backup
-- Monitor for 48 hours
-
-### Phase 4: Cleanup (Week 4)
-- Delete App Runner service
-- Remove old CloudWatch log groups
-- Update documentation
+The migration is complete and production runs on ECS Express. See `DEPLOYMENT_GUIDE.md` for deployment and rollback (redeploying a previous `imageTag`).
 
 ## Troubleshooting
 
@@ -617,23 +592,7 @@ aws logs tail /aws/ecs/tme --follow --since 1h
 
 ## Rollback Procedure
 
-If you need to rollback to App Runner:
-
-1. **Immediate Rollback**
-   ```bash
-   # Update DNS to point back to App Runner
-   # Or use Route 53 weighted routing to shift traffic
-   ```
-
-2. **Keep ECS Running**
-   - Don't delete ECS stack immediately
-   - Investigate issues
-   - Fix and retry
-
-3. **Complete Rollback**
-   ```bash
-   npm run cdk destroy TmeEcsStack
-   ```
+Roll back by redeploying a previous image tag. See `DEPLOYMENT_GUIDE.md`.
 
 ## Next Steps
 
@@ -655,7 +614,6 @@ After successful migration:
    - Share lessons learned
 
 4. **Cleanup**
-   - Delete App Runner stack
    - Remove unused resources
    - Archive old configurations
 
@@ -669,4 +627,4 @@ For issues or questions:
 
 ## Conclusion
 
-This implementation guide provides all the code and commands needed to migrate from AWS App Runner to ECS Express Mode with Fargate Spot. Follow the steps carefully, test thoroughly, and monitor closely during the migration.
+This implementation guide provides all the code and commands needed to migrate to ECS Express Mode with Fargate Spot. Follow the steps carefully, test thoroughly, and monitor closely during the migration.

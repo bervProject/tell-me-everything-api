@@ -20,7 +20,7 @@ export default (options = {}): Hook => {
       throw new NotFound("Data Not Found!");
     }
     const hashedPassword = data.messagePassword;
-    const same = argon2.verify(hashedPassword, messagePassword);
+    const same = await argon2.verify(hashedPassword, messagePassword);
     if (!same) {
       throw new Forbidden("You are not authorized to check this messages");
     }

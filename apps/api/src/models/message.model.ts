@@ -36,6 +36,10 @@ export default function (app: Application): ModelCtor<Model<any, any>> {
         type: DataTypes.STRING,
         allowNull: true,
       },
+      openedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
     },
     {
       hooks: {

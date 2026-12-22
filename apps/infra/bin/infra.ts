@@ -20,8 +20,7 @@ new TmeRepoStack(app, "TmeRepoStack", {
   /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
 });
 
-// NEW: ECS Express Mode Stack
-// Uses CfnExpressGatewayService (AWS-managed infrastructure like App Runner)
+// ECS Express Mode stack (CfnExpressGatewayService)
 new TmeEcsStack(app, "TmeEcsStack", {
   cpu: "256",
   memory: "512",

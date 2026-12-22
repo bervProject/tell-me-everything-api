@@ -2,12 +2,18 @@ import { userAuditHook } from "@bervproject/feathers-advance-hook";
 import * as feathersAuthentication from "@feathersjs/authentication";
 import * as local from "@feathersjs/authentication-local";
 import checkPermissions from "feathers-permissions";
-import { iff, required, preventChanges } from "feathers-hooks-common";
+import {
+  iff,
+  isProvider,
+  required,
+  preventChanges,
+} from "feathers-hooks-common";
 import { setField } from "feathers-authentication-hooks";
 
 import messagesEncrypt from "../../hooks/messages-encrypt";
 import gettingMessage from "../../hooks/getting-message";
 import openMessage from "../../hooks/open-message";
+import normalizeNullQuery from "../../hooks/normalize-null-query";
 import messageSend from "../../hooks/message-send";
 import { HookOptions } from "@feathersjs/feathers";
 import { Application } from "../../declarations";
@@ -21,6 +27,8 @@ export default {
   before: {
     all: [authenticate("jwt")],
     find: [
+      // allow `?openedAt=null` (unread count); the recipient scoping below still applies
+      normalizeNullQuery("openedAt"),
       checkPermissions({
         roles: ["admin"],
         error: false,
@@ -64,12 +72,16 @@ export default {
       userAuditHook(),
     ],
     patch: [
-      checkPermissions({
-        roles: ["admin"],
-      }),
-      preventChanges(true, "text"),
-      messagesEncrypt(),
-      userAuditHook(),
+      // internal calls (no provider), e.g. marking openedAt, skip these checks
+      iff(
+        isProvider("external"),
+        checkPermissions({
+          roles: ["admin"],
+        }),
+        preventChanges(true, "text"),
+        messagesEncrypt(),
+        userAuditHook(),
+      ),
     ],
     remove: [
       checkPermissions({

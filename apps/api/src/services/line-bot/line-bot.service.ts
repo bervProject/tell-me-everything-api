@@ -1,6 +1,8 @@
 // Initializes the `line-bot` service on path `/line-bot`
 import type { MongoDBAdapterOptions } from "@feathersjs/mongodb";
+import { middleware } from "@line/bot-sdk";
 import { Application } from "../../declarations";
+import lineBotMiddleware from "../../middleware/line-bot-middleware";
 import { LineBot } from "./line-bot.class";
 import hooks from "./line-bot.hooks";
 
@@ -17,9 +19,19 @@ export default function (app: Application): void {
     Model: app.get("mongoClient")?.then((db: any) => db.collection("linebot")),
   };
 
-  // Initialize our service with any options it requires
-  app.use("line-bot", new LineBot(options));
-
+  const lineConfig = {
+    channelAccessToken: app.get("lineAccessToken"),
+    channelSecret: app.get("lineSecret"),
+  };
+  // Initialize our service with any options it requires. The LINE middleware
+  // is listed before the service (Feathers' `express.before`), so the signature is verified before `create`.
+  // @ts-expect-error different type (duplicate @types/express versions)
+  app.use(
+    "line-bot",
+    middleware(lineConfig),
+    lineBotMiddleware(),
+    new LineBot(options),
+  );
   // Get our initialized service so that we can register hooks
   const service = app.service("line-bot");
 
