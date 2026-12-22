@@ -194,7 +194,7 @@ export class TmeEcsStack extends cdk.Stack {
       ];
 
     // ECS Express Mode Service using CfnExpressGatewayService
-    // This is AWS-managed infrastructure similar to App Runner
+    // This is AWS-managed infrastructure
     this.expressService = new ecs.CfnExpressGatewayService(
       this,
       "TmeExpressService",
@@ -205,7 +205,7 @@ export class TmeEcsStack extends cdk.Stack {
         taskRoleArn: taskRole.roleArn,
         cpu: config.cpu,
         memory: config.memory,
-        healthCheckPath: "/",
+        healthCheckPath: "/health",
         primaryContainer: {
           image: imageUri,
           containerPort: 3030,
@@ -234,6 +234,11 @@ export class TmeEcsStack extends cdk.Stack {
     new cdk.CfnOutput(this, "ServiceName", {
       value: this.expressService.serviceName!,
       description: "ECS Express Service name",
+    });
+
+    new cdk.CfnOutput(this, "ServiceUrl", {
+      value: `https://${this.expressService.attrEndpoint}`,
+      description: "ECS Express Service endpoint URL",
     });
 
     new cdk.CfnOutput(this, "ServiceArn", {

@@ -38,8 +38,15 @@ jobs:
           ${{ runner.os }}-yarn-
     - name: Install
       run: yarn --frozen-lockfile
-    - name: Lint, Test and Build
-      run: |
-        yarn workspace tell-secret-message-for-someone lint
-        yarn workspace tell-secret-message-for-someone test
-        yarn workspace tell-secret-message-for-someone build
+    - name: Lint
+      run: yarn workspace tell-secret-message-for-someone lint
+    - name: Test
+      run: yarn workspace tell-secret-message-for-someone test --coverage
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v7
+      with:
+        name: web-coverage-node-${{ matrix.node-version }}
+        path: apps/web/coverage
+        if-no-files-found: warn
+    - name: Build
+      run: yarn workspace tell-secret-message-for-someone build

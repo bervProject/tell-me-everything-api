@@ -1,6 +1,19 @@
-import { Sequelize } from "sequelize";
+import { DataTypes, Sequelize } from "sequelize";
 import { Application } from "./declarations";
 import logger from "./logger";
+
+// sync() does not alter existing tables, so add `openedAt` only when missing.
+// Existing rows keep openedAt = NULL (unread).
+export async function addOpenedAtColumn(sequelize: Sequelize): Promise<void> {
+  const queryInterface = sequelize.getQueryInterface();
+  const columns = await queryInterface.describeTable("message");
+  if (!("openedAt" in columns)) {
+    await queryInterface.addColumn("message", "openedAt", {
+      type: DataTypes.DATE,
+      allowNull: true,
+    });
+  }
+}
 
 export default function (app: Application): void {
   const connectionString = app.get("postgres");
@@ -29,7 +42,10 @@ export default function (app: Application): void {
     // Sync to the database
     app.set(
       "sequelizeSync",
-      sequelize.sync().catch((err) => logger.error(JSON.stringify(err))),
+      sequelize
+        .sync()
+        .then(() => addOpenedAtColumn(sequelize))
+        .catch((err) => logger.error(JSON.stringify(err))),
     );
 
     return result;

@@ -21,6 +21,7 @@ import socketio from "@feathersjs/socketio";
 import { Application } from "./declarations";
 import logger from "./logger";
 import middleware from "./middleware";
+import captureLineRawBody from "./middleware/raw-body";
 import services from "./services";
 import appHooks from "./app.hooks";
 import channels from "./channels";
@@ -38,7 +39,9 @@ app.use(helmet());
 app.use(cors());
 // @ts-expect-error different type
 app.use(compress());
-app.use(json());
+// Keep the raw bytes of the LINE webhook body: the LINE middleware signs
+// `req.rawBody`, and json() consumes the stream before it runs.
+app.use(json({ verify: captureLineRawBody }));
 app.use(urlencoded({ extended: true }));
 // Resolve the public folder relative to the app folder, not process.cwd()
 const publicDir = path.resolve(appRoot, app.get("public"));
@@ -62,6 +65,13 @@ app.configure(authentication);
 app.configure(services);
 // Set up event channels (see channels.js)
 app.configure(channels);
+
+// Liveness probe used by the ECS health check and the deploy workflow
+// (`app.get` is the Feathers config getter, so register a middleware instead.)
+app.use("/health", (req: any, res: any, next: any) => {
+  if (req.method !== "GET") return next();
+  res.status(200).json({ status: "ok" });
+});
 
 // Configure a middleware for 404s and the error handler
 app.use(notFound());

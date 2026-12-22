@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tsfs/endpoint.dart';
+import 'package:tsfs/screens/home/home_screen.dart' show accessTokenPrefsKey;
 import 'package:tsfs/extensions.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -116,7 +118,13 @@ class _MyLoginPageState extends State<LoginScreen> {
                                   response.statusCode == 201) {
                                 print(response.body);
                                 var messageResponse = jsonDecode(response.body);
-                                print(messageResponse['accessToken']);
+                                final token = messageResponse['accessToken'];
+                                if (token is String) {
+                                  SharedPreferences.getInstance().then(
+                                    (prefs) => prefs.setString(
+                                        accessTokenPrefsKey, token),
+                                  );
+                                }
                               } else {
                                 var messageResponse = jsonDecode(response.body);
                                 var messageData = messageResponse['message'];

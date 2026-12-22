@@ -1,4 +1,6 @@
-# Cost Analysis: AWS App Runner vs ECS Express Mode with Fargate Spot
+﻿# Cost Analysis: ECS Express Mode with Fargate Spot
+
+> Historical note: production runs on ECS Express. The App Runner figures below are the pre-migration baseline and are kept only for comparison. App Runner is no longer a deployment target.
 
 ## Executive Summary
 
@@ -6,7 +8,7 @@ This document provides a detailed cost comparison between AWS App Runner and Ama
 
 **Expected Savings: 40-60% reduction in compute costs**
 
-## Current Architecture: AWS App Runner
+## Previous Architecture (baseline): AWS App Runner
 
 ### Pricing Model
 AWS App Runner charges based on:
@@ -15,7 +17,7 @@ AWS App Runner charges based on:
 3. **Requests**: Per million requests (included in compute)
 4. **Build**: Per build minute (if using source code deployment)
 
-### Estimated Current Costs
+### Estimated Baseline Costs
 
 #### Scenario 1: Low Traffic (Baseline)
 ```
@@ -56,7 +58,7 @@ Monthly Cost Breakdown:
 - Total: ~$142/month
 ```
 
-## Target Architecture: ECS Express Mode with Fargate Spot
+## Current Architecture: ECS Express Mode with Fargate Spot
 
 ### Pricing Model
 Amazon ECS with Fargate Spot charges:

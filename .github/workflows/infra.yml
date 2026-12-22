@@ -27,6 +27,6 @@ jobs:
       - name: Test
         run: npm test
       - name: Synthesize ECS Stack
-        run: npm run cdk synth TmeEcsStack
+        run: npx cdk synth TmeEcsStack
       - name: Synthesize Repo Stack
-        run: npm run cdk synth TmeRepoStack
+        run: npx cdk synth TmeRepoStack

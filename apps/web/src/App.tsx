@@ -1,5 +1,13 @@
 import React from 'react';
-import { Admin, Resource } from 'react-admin';
+import {
+  Admin,
+  Resource,
+  Layout,
+  AppBar,
+  TitlePortal,
+  useAuthState,
+} from 'react-admin';
+import NotificationBell from './components/NotificationBell';
 import { restClient, authClient } from 'ra-data-feathers';
 import feathersClient from './feathersClient';
 import Dashboard from './Dashboard';
@@ -25,9 +33,22 @@ const restClientOptions = {
   usePatch: true, // Use PATCH instead of PUT for UPDATE requests. Optional.
 };
 
+const BellAppBar = (props: React.ComponentProps<typeof AppBar>) => {
+  const { authenticated } = useAuthState();
+  return (
+    <AppBar {...props}>
+      <TitlePortal />
+      {authenticated ? <NotificationBell /> : null}
+    </AppBar>
+  );
+};
+const AppLayout = (props: React.ComponentProps<typeof Layout>) => (
+  <Layout {...props} appBar={BellAppBar} />
+);
 const App: React.FC = () => {
   return (
     <Admin
+      layout={AppLayout}
       dashboard={Dashboard}
       dataProvider={restClient(feathersClient, restClientOptions)}
       authProvider={authClient(feathersClient, authClientOptions)}

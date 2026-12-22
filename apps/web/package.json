@@ -30,6 +30,8 @@
     "@feathersjs/authentication-client": "^5.0.56",
     "@feathersjs/feathers": "^5.0.49",
     "@feathersjs/rest-client": "^5.0.56",
+    "@feathersjs/socketio-client": "^5.0.57",
+    "@mui/icons-material": "^9.6.0",
     "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.6.0",
     "axios": "^1.22.0",
@@ -39,6 +41,7 @@
     "react-admin": "^5.15.8",
     "react-dom": "^19.3.1",
     "react-scripts": "5.0.1",
+    "socket.io-client": "^4.8.4",
     "typescript": "6.0.3"
   },
   "devDependencies": {
@@ -55,6 +58,7 @@
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "fast-check": "^4",
     "prettier": "^3.10.2"
   },
   "scripts": {
@@ -63,6 +67,28 @@
     "lint": "eslint \"src/**/*.{js,ts,tsx}\" --quiet",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/*.test.{ts,tsx}",
+      "!src/**/*.d.ts",
+      "!src/index.tsx",
+      "!src/serviceWorker.ts",
+      "!src/react-app-env.d.ts"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 78,
+        "branches": 69,
+        "functions": 67,
+        "lines": 78
+      }
+    },
+    "moduleNameMapper": {
+      "^fast-check$": "<rootDir>/../../node_modules/fast-check/lib/cjs/fast-check.js",
+      "^pure-rand/(.*)$": "<rootDir>/../../node_modules/pure-rand/lib/$1.js"
+    }
   },
   "eslintConfig": {
     "extends": "react-app"
