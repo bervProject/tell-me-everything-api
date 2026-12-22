@@ -39,7 +39,15 @@ describe("LINE webhook signature", () => {
     // lacks, so carry it over from the hooked original.
     const service = ctx.app.service("line-bot") as any;
     const { createContext } = service.create;
-    handler = jest.spyOn(service, "create").mockResolvedValue([]);
+    // REST passes a hook context as the last argument and expects it back
+    // with `result` set; a bare value leaves no response body (404).
+    handler = jest
+      .spyOn(service, "create")
+      .mockImplementation(async (...args: any[]) => {
+        const context = args[args.length - 1];
+        context.result = [];
+        return context;
+      });
     (service.create as any).createContext = createContext;
   });
 
@@ -55,7 +63,8 @@ describe("LINE webhook signature", () => {
   it("accepts a request signed with the channel secret", async () => {
     const res = await post(sign(body, secret));
 
-    expect(res.status).toBe(200);
+    // Feathers answers a REST `create` with 201.
+    expect(res.status).toBe(201);
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
